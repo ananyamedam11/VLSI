@@ -1,0 +1,31 @@
+Carry-gating cell (pre-layout): cin_hi = c4 AND (NOT simd)
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+XI simdb simd vdd gnd min_inv
+XA cin_hi c4 simdb vdd gnd and_2
+Xload yb cin_hi vdd gnd min_inv
+Vc4 c4 gnd pulse 0 1.8 5n 50p 50p 4.95n 10n
+Vsimd simd gnd pulse 0 1.8 10n 50p 50p 9.95n 20n
+.tran 0.01n 40n
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+run
+meas tran tr TRIG v(c4) VAL=0.9 RISE=1 TARG v(cin_hi) VAL=0.9 RISE=1
+meas tran tf TRIG v(c4) VAL=0.9 FALL=1 TARG v(cin_hi) VAL=0.9 FALL=1
+let tpd = (tr+tf)/2*1e12
+let trp = tr*1e12
+let tfp = tf*1e12
+echo
+echo ===== GATING CELL (pre-layout), simd = 0 =====
+echo "c4 -> cin_hi : rise $&trp ps, fall $&tfp ps, tpd = $&tpd ps"
+set curplottitle=Ananya_Medam_2025102083_part2_q2_gating_cell_pre
+plot v(c4) v(simd)+2 v(cin_hi)+4
+.endc
+.end

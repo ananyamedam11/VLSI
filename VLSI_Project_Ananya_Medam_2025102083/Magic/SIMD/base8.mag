@@ -1,0 +1,44 @@
+magic
+tech scmos
+timestamp 1796175935
+<< metal1 >>
+rect -306 820 -289 824
+rect -306 -15 -300 820
+rect 654 732 674 737
+rect -306 -19 -289 -15
+rect 668 -102 674 732
+rect 654 -107 674 -102
+<< m123contact >>
+rect 441 -81 446 -76
+<< metal3 >>
+rect -312 938 -288 943
+rect -312 104 -308 938
+rect -312 99 -288 104
+rect 441 -76 446 -70
+<< m234contact >>
+rect 238 815 243 820
+<< m4contact >>
+rect 441 -70 446 -65
+<< metal4 >>
+rect 238 794 243 815
+rect 441 -65 446 256
+<< m5contact >>
+rect 238 789 243 794
+rect 441 256 446 261
+<< metal5 >>
+rect 238 261 243 789
+rect 238 256 441 261
+use zfull_ckt  cla0
+timestamp 1796126356
+transform 1 0 0 0 1 0
+box -290 -506 655 173
+use zfull_ckt  cla1
+timestamp 1796126356
+transform 1 0 0 0 1 839
+box -290 -506 655 173
+<< labels >>
+rlabel metal4 443 100 443 100 0 c4
+rlabel metal3 -310 500 -310 500 0 Clk
+rlabel metal1 -303 500 -303 500 0 vdd
+rlabel metal1 671 500 671 500 0 gnd
+<< end >>

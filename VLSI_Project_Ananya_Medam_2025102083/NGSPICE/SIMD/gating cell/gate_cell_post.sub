@@ -1,0 +1,40 @@
+* gate_cell_post: extracted from Magic layout /home/claude/simdlay/gate_cell.spice (lambda = 0.09 um)
+.subckt gate_cell_post out a simd_in vdd gnd
+M1000 a_n90_n1h b vdd vdd CMOSP W=1.8u L=0.18u AD=1.62p AS=3.24p PD=9u PS=18u
+M1001 a_n90_n1h b a_n97_n1h gnd CMOSN W=1.8u L=0.18u AD=0.81p AS=1.62p PD=4.5u PS=9u
+M1002 vdd a a_n90_n1h vdd CMOSP W=1.8u L=0.18u AD=0p AS=0p PD=0u PS=0u
+M1003 b simd_in gnd gnd CMOSN W=0.9u L=0.18u AD=0.405p AS=1.62p PD=2.7u PS=9.9u
+M1004 out a_n90_n1h vdd vdd CMOSP W=1.8u L=0.18u AD=0.81p AS=0p PD=4.5u PS=0u
+M1005 out a_n90_n1h gnd gnd CMOSN W=0.9u L=0.18u AD=0.405p AS=0p PD=2.7u PS=0u
+M1006 a_n97_n1h a gnd gnd CMOSN W=1.8u L=0.18u AD=0p AS=0p PD=0u PS=0u
+M1007 b simd_in vdd vdd CMOSP W=1.8u L=0.18u AD=0.81p AS=0p PD=4.5u PS=0u
+C0 a_n90_n1h vdd 0.49f
+C2 b vdd 0.25f
+C3 a_n90_n1h vdd 0.31f
+C4 a_n90_n1h a_n97_n1h 0.21f
+C5 a a_n90_n1h 0.12f
+C6 simd_in vdd 0.07f
+C7 a vdd 0.07f
+C8 b a_n90_n1h 0.05f
+C9 a a_n97_n1h 0.06f
+C10 b vdd 0.12f
+C11 b a_n97_n1h 0.05f
+C12 gnd out 0.10f
+C13 b simd_in 0.05f
+C14 gnd a_n90_n1h 0.32f
+C15 vdd out 0.25f
+C16 gnd a_n97_n1h 0.53f
+C17 gnd simd_in 0.05f
+C18 a gnd 0.13f
+C19 gnd b 0.10f
+C20 a_n90_n1h out 0.06f
+C21 vdd out 0.05f
+C22 a_n97_n1h gnd 0.40f
+C24 out gnd 0.06f
+C25 vdd gnd 0.08f
+C26 a_n90_n1h gnd 0.43f
+C27 a gnd 0.33f
+C28 b gnd 0.20f
+C29 simd_in gnd 0.14f
+C30 vdd gnd 3.02f
+.ends

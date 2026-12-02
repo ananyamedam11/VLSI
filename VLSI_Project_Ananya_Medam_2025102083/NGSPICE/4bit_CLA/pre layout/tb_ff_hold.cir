@@ -1,0 +1,28 @@
+flip-flop hold time sweep
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.param th=100p
+Xdut q d clk vdd gnd flip_flop
+Xload qb q vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 2n 50p 50p 1.95n 4n
+Vd d gnd pwl 0 0 4.5n 0 4.55n 1.8 '6n+th-25p' 1.8 '6n+th+25p' 0 20n 0
+.tran 0.005n 9n
+.control
+foreach t 100p 50p 0p -20p -25p -30p -40p -60p -100p
+alterparam th=$t
+reset
+run
+meas tran qend find v(q) at=8.5n
+if qend > 0.9
+echo "RESULT  hold=$t   captured=YES"
+else
+echo "RESULT  hold=$t   captured=NO"
+end
+end
+.endc
+.end

@@ -1,0 +1,24 @@
+clk to q
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.param tsu=300p
+Xdut q d clk vdd gnd flip_flop
+Xload qb q vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 2n 50p 50p 1.95n 4n
+Vd d gnd pwl 0 0 '6n-tsu-25p' 0 '6n-tsu+25p' 1.8 20n 1.8
+.tran 0.005n 9n
+.meas tran tcq TRIG v(clk) VAL=0.9 RISE=2 TARG v(q) VAL=0.9 RISE=1
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+run
+set curplottitle=Ananya_Medam_2025102083_part1_q4_clk_to_q
+plot v(clk) v(d)+2 v(q)+4 xlimit 4n 9n
+.endc
+.end

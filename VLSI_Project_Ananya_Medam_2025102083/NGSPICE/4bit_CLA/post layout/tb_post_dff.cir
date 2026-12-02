@@ -1,0 +1,24 @@
+dff post-layout
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.include post_cells.sub
+Xdut q d clk vdd gnd flip_flop_post
+Xload qb q vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 5n 50p 50p 4.95n 10n
+Vd d gnd pwl 0 0 12n 0 12.05n 1.8 33n 1.8 33.05n 0 47n 0 47.05n 1.8 58n 1.8 58.05n 0
+.tran 0.01n 80n
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set color7=black
+run
+set curplottitle=Ananya_Medam_2025102083_part1_q5_post_dff
+plot v(clk) v(d)+2 v(q)+4
+.endc
+.end

@@ -1,0 +1,73 @@
+magic
+tech scmos
+timestamp 1796175597
+<< metal1 >>
+rect -306 820 -289 824
+rect -306 -15 -300 820
+rect 654 732 674 737
+rect 170 284 184 288
+rect 170 164 175 284
+rect 384 281 395 288
+rect 384 244 393 248
+rect 477 244 482 249
+rect 668 209 674 732
+rect 384 200 395 209
+rect 477 204 674 209
+rect 446 196 452 197
+rect 446 191 447 196
+rect -306 -19 -289 -15
+rect 668 -102 674 204
+rect 654 -107 674 -102
+<< m123contact >>
+rect 482 244 487 249
+rect 447 191 452 196
+rect 441 -81 446 -76
+<< metal3 >>
+rect -312 938 -288 943
+rect -312 219 -308 938
+rect 482 249 487 256
+rect -312 214 184 219
+rect -312 104 -308 214
+rect 441 191 447 196
+rect 441 183 452 191
+rect 446 178 452 183
+rect -312 99 -288 104
+rect 441 -76 446 -70
+<< m234contact >>
+rect 238 815 243 820
+<< m4contact >>
+rect 441 178 446 183
+rect 441 -70 446 -65
+<< metal4 >>
+rect 238 794 243 815
+rect 441 -65 446 178
+<< m345contact >>
+rect 482 256 487 261
+<< m5contact >>
+rect 238 789 243 794
+<< metal5 >>
+rect 238 261 243 789
+rect 238 256 482 261
+use zfull_ckt  cla0
+timestamp 1796126356
+transform 1 0 0 0 1 0
+box -290 -506 655 173
+use zfull_ckt  cla1
+timestamp 1796126356
+transform 1 0 0 0 1 839
+box -290 -506 655 173
+use ff  ffsimd
+timestamp 1796119189
+transform 1 0 180 0 1 200
+box 0 0 204 88
+use gate_cell  gate
+timestamp 1796175402
+transform 1 0 518 0 1 222
+box -127 -31 -41 63
+<< labels >>
+rlabel metal4 443 100 443 100 0 c4
+rlabel metal5 240 500 240 500 0 cin_hi
+rlabel metal3 -310 500 -310 500 0 Clk
+rlabel metal1 -303 500 -303 500 0 vdd
+rlabel metal1 671 500 671 500 0 gnd
+<< end >>

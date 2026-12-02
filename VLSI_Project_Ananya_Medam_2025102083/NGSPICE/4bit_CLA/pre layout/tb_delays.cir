@@ -1,0 +1,80 @@
+gate delay table
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+Va a gnd pulse 0 1.8 1n 50p 50p 4.95n 10n
+XAND2 y1 a vdd vdd gnd and_2
+XAND3 y2 a vdd vdd vdd gnd and_3
+XAND4 y3 a vdd vdd vdd vdd gnd and_4
+XOR2 y4 a gnd vdd gnd or_2
+XOR3 y5 a gnd gnd vdd gnd or_3
+XOR4 y6 a gnd gnd gnd vdd gnd or_4
+XXOR y7 a gnd vdd gnd xor_2
+XAO y8 gnd a vdd vdd gnd AO21
+XL1 l1 y1 vdd gnd min_inv
+XL2 l2 y2 vdd gnd min_inv
+XL3 l3 y3 vdd gnd min_inv
+XL4 l4 y4 vdd gnd min_inv
+XL5 l5 y5 vdd gnd min_inv
+XL6 l6 y6 vdd gnd min_inv
+XL7 l7 y7 vdd gnd min_inv
+XL8 l8 y8 vdd gnd min_inv
+.tran 0.005n 20n
+.control
+run
+meas tran and2_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y1) VAL=0.9 RISE=2
+meas tran and2_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y1) VAL=0.9 FALL=1
+meas tran and3_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y2) VAL=0.9 RISE=2
+meas tran and3_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y2) VAL=0.9 FALL=1
+meas tran and4_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y3) VAL=0.9 RISE=2
+meas tran and4_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y3) VAL=0.9 FALL=1
+meas tran or2_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y4) VAL=0.9 RISE=2
+meas tran or2_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y4) VAL=0.9 FALL=1
+meas tran or3_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y5) VAL=0.9 RISE=2
+meas tran or3_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y5) VAL=0.9 FALL=1
+meas tran or4_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y6) VAL=0.9 RISE=2
+meas tran or4_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y6) VAL=0.9 FALL=1
+meas tran xor2_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y7) VAL=0.9 RISE=2
+meas tran xor2_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y7) VAL=0.9 FALL=1
+meas tran ao21_tplh TRIG v(a) VAL=0.9 RISE=2 TARG v(y8) VAL=0.9 RISE=2
+meas tran ao21_tphl TRIG v(a) VAL=0.9 FALL=1 TARG v(y8) VAL=0.9 FALL=1
+echo
+echo ===== GATE DELAY TABLE (ps) =====
+let and2_lh = and2_tplh*1e12
+let and2_hl = and2_tphl*1e12
+let and2_avg = (and2_lh + and2_hl)/2
+echo "and2   tpLH = $&and2_lh   tpHL = $&and2_hl   tpd = $&and2_avg"
+let and3_lh = and3_tplh*1e12
+let and3_hl = and3_tphl*1e12
+let and3_avg = (and3_lh + and3_hl)/2
+echo "and3   tpLH = $&and3_lh   tpHL = $&and3_hl   tpd = $&and3_avg"
+let and4_lh = and4_tplh*1e12
+let and4_hl = and4_tphl*1e12
+let and4_avg = (and4_lh + and4_hl)/2
+echo "and4   tpLH = $&and4_lh   tpHL = $&and4_hl   tpd = $&and4_avg"
+let or2_lh = or2_tplh*1e12
+let or2_hl = or2_tphl*1e12
+let or2_avg = (or2_lh + or2_hl)/2
+echo "or2    tpLH = $&or2_lh   tpHL = $&or2_hl   tpd = $&or2_avg"
+let or3_lh = or3_tplh*1e12
+let or3_hl = or3_tphl*1e12
+let or3_avg = (or3_lh + or3_hl)/2
+echo "or3    tpLH = $&or3_lh   tpHL = $&or3_hl   tpd = $&or3_avg"
+let or4_lh = or4_tplh*1e12
+let or4_hl = or4_tphl*1e12
+let or4_avg = (or4_lh + or4_hl)/2
+echo "or4    tpLH = $&or4_lh   tpHL = $&or4_hl   tpd = $&or4_avg"
+let xor2_lh = xor2_tplh*1e12
+let xor2_hl = xor2_tphl*1e12
+let xor2_avg = (xor2_lh + xor2_hl)/2
+echo "xor2   tpLH = $&xor2_lh   tpHL = $&xor2_hl   tpd = $&xor2_avg"
+let ao21_lh = ao21_tplh*1e12
+let ao21_hl = ao21_tphl*1e12
+let ao21_avg = (ao21_lh + ao21_hl)/2
+echo "ao21   tpLH = $&ao21_lh   tpHL = $&ao21_hl   tpd = $&ao21_avg"
+.endc
+.end

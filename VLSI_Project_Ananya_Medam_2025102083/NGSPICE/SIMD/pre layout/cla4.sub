@@ -1,0 +1,31 @@
+* ---- 4-bit CLA (same gates as the 4-bit design) ----
+.subckt cla4 a0 a1 a2 a3 b0 b1 b2 b3 c0 t17 t18 t19 t20 t16 vdd gnd
+XG0 g0 a0 b0 vdd gnd and_2
+XP0 p0 a0 b0 vdd gnd xor_2
+XG1 g1 a1 b1 vdd gnd and_2
+XP1 p1 a1 b1 vdd gnd xor_2
+XG2 g2 a2 b2 vdd gnd and_2
+XP2 p2 a2 b2 vdd gnd xor_2
+XG3 g3 a3 b3 vdd gnd and_2
+XP3 p3 a3 b3 vdd gnd xor_2
+XA1 t1 p0 p1 vdd gnd and_2
+XA2 t2 g0 p1 vdd gnd and_2
+XA4 t4 p0 p1 p2 vdd gnd and_3
+XA5 t5 g0 p1 p2 vdd gnd and_3
+XA6 t6 g1 p2 vdd gnd and_2
+XA8 t8 p0 p1 p2 p3 vdd gnd and_4
+XA9 t9 g0 p1 p2 p3 vdd gnd and_4
+XA10 t10 g1 p2 p3 vdd gnd and_3
+XA11 t11 g2 p3 vdd gnd and_2
+XO2 t3 t2 g1 vdd gnd or_2
+XO7 t7 t5 t6 g2 vdd gnd or_3
+XO12 t12 t9 t10 t11 g3 vdd gnd or_4
+XC1 t13 g0 p0 c0 vdd gnd AO21
+XC2 t14 t3 t1 c0 vdd gnd AO21
+XC3 t15 t7 t4 c0 vdd gnd AO21
+XC4 t16 t12 t8 c0 vdd gnd AO21
+XS0 t17 p0 c0 vdd gnd xor_2
+XS1 t18 t13 p1 vdd gnd xor_2
+XS2 t19 t14 p2 vdd gnd xor_2
+XS3 t20 t15 p3 vdd gnd xor_2
+.ends cla4

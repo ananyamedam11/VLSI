@@ -1,0 +1,107 @@
+8-bit SIMD reconfigurable adder (two 4-bit CLAs + carry-gating cell)
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.include cla4.sub
+* ---- input flip-flops ----
+XFa0 a0 ia0 clk vdd gnd flip_flop
+XFa1 a1 ia1 clk vdd gnd flip_flop
+XFa2 a2 ia2 clk vdd gnd flip_flop
+XFa3 a3 ia3 clk vdd gnd flip_flop
+XFa4 a4 ia4 clk vdd gnd flip_flop
+XFa5 a5 ia5 clk vdd gnd flip_flop
+XFa6 a6 ia6 clk vdd gnd flip_flop
+XFa7 a7 ia7 clk vdd gnd flip_flop
+XFb0 b0 ib0 clk vdd gnd flip_flop
+XFb1 b1 ib1 clk vdd gnd flip_flop
+XFb2 b2 ib2 clk vdd gnd flip_flop
+XFb3 b3 ib3 clk vdd gnd flip_flop
+XFb4 b4 ib4 clk vdd gnd flip_flop
+XFb5 b5 ib5 clk vdd gnd flip_flop
+XFb6 b6 ib6 clk vdd gnd flip_flop
+XFb7 b7 ib7 clk vdd gnd flip_flop
+XFc0 c0 ic0 clk vdd gnd flip_flop
+XFsm simd isimd clk vdd gnd flip_flop
+* ---- CLA0 (low 4 bits) ----
+XCLA0 a0 a1 a2 a3 b0 b1 b2 b3 c0 t0 t1 t2 t3 c4 vdd gnd cla4
+* ---- carry-gating cell : cin_hi = c4 AND (NOT simd) ----
+XGI simdb simd vdd gnd min_inv
+XGA cin_hi c4 simdb vdd gnd and_2
+* ---- CLA1 (high 4 bits) ----
+XCLA1 a4 a5 a6 a7 b4 b5 b6 b7 cin_hi t4 t5 t6 t7 c8 vdd gnd cla4
+* ---- output flip-flops ----
+XFs0 s0 t0 clk vdd gnd flip_flop
+XFs1 s1 t1 clk vdd gnd flip_flop
+XFs2 s2 t2 clk vdd gnd flip_flop
+XFs3 s3 t3 clk vdd gnd flip_flop
+XFs4 s4 t4 clk vdd gnd flip_flop
+XFs5 s5 t5 clk vdd gnd flip_flop
+XFs6 s6 t6 clk vdd gnd flip_flop
+XFs7 s7 t7 clk vdd gnd flip_flop
+XFcl cout_lo c4 clk vdd gnd flip_flop
+XFco cout c8 clk vdd gnd flip_flop
+* ---- 20L/10L inverter loads ----
+XL0 l0 t0 vdd gnd min_inv
+XL1 l1 t1 vdd gnd min_inv
+XL2 l2 t2 vdd gnd min_inv
+XL3 l3 t3 vdd gnd min_inv
+XL4 l4 t4 vdd gnd min_inv
+XL5 l5 t5 vdd gnd min_inv
+XL6 l6 t6 vdd gnd min_inv
+XL7 l7 t7 vdd gnd min_inv
+XLcl lcl c4 vdd gnd min_inv
+XLco lco c8 vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 0 50p 50p 2.45n 5n
+Via0 ia0 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 0.0 17.500n 0.0 17.550n 1.8 22.500n 1.8 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via1 ia1 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 0.0 17.500n 0.0 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via2 ia2 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via3 ia3 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 0.0 47.500n 0.0 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via4 ia4 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 0.0 32.500n 0.0 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via5 ia5 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 1.8 27.500n 1.8 27.550n 0.0 32.500n 0.0 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 0.0 47.500n 0.0 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via6 ia6 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 0.0 47.500n 0.0 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Via7 ia7 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 1.8 22.500n 1.8 22.550n 1.8 27.500n 1.8 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 1.8 52.500n 1.8 52.550n 1.8
+Vib0 ib0 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 1.8 17.500n 1.8 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib1 ib1 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib2 ib2 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 1.8 17.500n 1.8 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 0.0 32.500n 0.0 32.550n 1.8 37.500n 1.8 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib3 ib3 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 1.8 47.500n 1.8 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib4 ib4 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib5 ib5 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 1.8 17.500n 1.8 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 0.0 32.500n 0.0 32.550n 1.8 37.500n 1.8 37.550n 0.0 42.500n 0.0 42.550n 1.8 47.500n 1.8 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib6 ib6 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 1.8 47.500n 1.8 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vib7 ib7 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0 52.500n 0.0 52.550n 0.0
+Vic0 ic0 gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 0.0 32.500n 0.0 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 0.0 47.500n 0.0 47.550n 0.0 52.500n 0.0 52.550n 1.8
+Visimd isimd gnd pwl 0 0 2.500n 0.0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 0.0 52.500n 0.0 52.550n 0.0
+.tran 0.01n 65n
+.meas tran d_s0 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t0) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s1 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t1) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s2 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t2) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s3 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t3) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s4 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t4) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s5 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t5) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s6 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t6) VAL=0.9 TD=53n CROSS=1
+.meas tran d_s7 TRIG v(c0) VAL=0.9 RISE=3 TARG v(t7) VAL=0.9 TD=53n CROSS=1
+.meas tran d_c4 TRIG v(c0) VAL=0.9 RISE=3 TARG v(c4) VAL=0.9 TD=53n CROSS=1
+.meas tran d_c8 TRIG v(c0) VAL=0.9 RISE=3 TARG v(c8) VAL=0.9 TD=53n CROSS=1
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set color7=black
+run
+set curplottitle=Ananya_Medam_2025102083_part2_q1_simd_inputs_a_low_simd
+plot v(clk) v(ia0)+2 v(ia1)+4 v(ia2)+6 v(ia3)+8 v(isimd)+10
+set curplottitle=Ananya_Medam_2025102083_part2_q1_simd_inputs_a_high_cin
+plot v(clk) v(ia4)+2 v(ia5)+4 v(ia6)+6 v(ia7)+8 v(ic0)+10
+set curplottitle=Ananya_Medam_2025102083_part2_q1_simd_inputs_b_low
+plot v(clk) v(ib0)+2 v(ib1)+4 v(ib2)+6 v(ib3)+8
+set curplottitle=Ananya_Medam_2025102083_part2_q1_simd_inputs_b_high
+plot v(clk) v(ib4)+2 v(ib5)+4 v(ib6)+6 v(ib7)+8
+set curplottitle=Ananya_Medam_2025102083_part2_q1_simd_outputs_s_low_coutlo
+plot v(clk) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(cout_lo)+10
+set curplottitle=Ananya_Medam_2025102083_part2_q1_simd_outputs_s_high_cout
+plot v(clk) v(s4)+2 v(s5)+4 v(s6)+6 v(s7)+8 v(cout)+10
+.endc
+.end

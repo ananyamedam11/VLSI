@@ -1,0 +1,22 @@
+xor2 testbench
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+Xdut y a b vdd gnd xor_2
+Xload yb y vdd gnd min_inv
+Va a gnd pulse 0 1.8 5n 50p 50p 4.95n 10n
+Vb b gnd pulse 0 1.8 10n 50p 50p 9.95n 20n
+.tran 0.01n 40n
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+run
+set curplottitle=Ananya_Medam_2025102083_part1_q3_xor2
+plot v(a) v(b)+2 v(y)+4
+.endc
+.end

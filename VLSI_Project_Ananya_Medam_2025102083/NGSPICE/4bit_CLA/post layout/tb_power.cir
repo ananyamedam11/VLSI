@@ -1,0 +1,131 @@
+CLA power and PDP, pre vs post-layout, clock 1.5 ns
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd
+.include gates.sub
+.include post_cells.sub
+Vdd_pre vdd_pre gnd 'SUPPLY'
+Vdd_post vdd_post gnd 'SUPPLY'
+Vclk clk gnd pulse 0 1.8 0 30p 30p 0.720n 1.5n
+Via0_pre ia0_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 1.8 3.750n 1.8 3.780n 1.8 5.250n 1.8 5.280n 0.0 6.750n 0.0 6.780n 1.8 8.250n 1.8 8.280n 1.8 9.750n 1.8 9.780n 1.8 11.250n 1.8 11.280n 1.8 12.750n 1.8 12.780n 1.8 14.250n 1.8 14.280n 0.0
+Via1_pre ia1_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 0.0 3.750n 0.0 3.780n 1.8 5.250n 1.8 5.280n 1.8 6.750n 1.8 6.780n 1.8 8.250n 1.8 8.280n 1.8 9.750n 1.8 9.780n 1.8 11.250n 1.8 11.280n 1.8 12.750n 1.8 12.780n 1.8 14.250n 1.8 14.280n 0.0
+Via2_pre ia2_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 1.8 3.750n 1.8 3.780n 1.8 5.250n 1.8 5.280n 0.0 6.750n 0.0 6.780n 1.8 8.250n 1.8 8.280n 1.8 9.750n 1.8 9.780n 0.0 11.250n 0.0 11.280n 1.8 12.750n 1.8 12.780n 1.8 14.250n 1.8 14.280n 0.0
+Via3_pre ia3_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 0.0 3.750n 0.0 3.780n 1.8 5.250n 1.8 5.280n 1.8 6.750n 1.8 6.780n 0.0 8.250n 0.0 8.280n 1.8 9.750n 1.8 9.780n 0.0 11.250n 0.0 11.280n 1.8 12.750n 1.8 12.780n 1.8 14.250n 1.8 14.280n 0.0
+Vib0_pre ib0_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 1.8 3.750n 1.8 3.780n 1.8 5.250n 1.8 5.280n 1.8 6.750n 1.8 6.780n 0.0 8.250n 0.0 8.280n 1.8 9.750n 1.8 9.780n 0.0 11.250n 0.0 11.280n 0.0 12.750n 0.0 12.780n 0.0 14.250n 0.0 14.280n 0.0
+Vib1_pre ib1_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 1.8 3.750n 1.8 3.780n 0.0 5.250n 0.0 5.280n 0.0 6.750n 0.0 6.780n 1.8 8.250n 1.8 8.280n 1.8 9.750n 1.8 9.780n 0.0 11.250n 0.0 11.280n 0.0 12.750n 0.0 12.780n 0.0 14.250n 0.0 14.280n 0.0
+Vib2_pre ib2_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 0.0 3.750n 0.0 3.780n 0.0 5.250n 0.0 5.280n 1.8 6.750n 1.8 6.780n 1.8 8.250n 1.8 8.280n 1.8 9.750n 1.8 9.780n 1.8 11.250n 1.8 11.280n 0.0 12.750n 0.0 12.780n 0.0 14.250n 0.0 14.280n 0.0
+Vib3_pre ib3_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 0.0 3.750n 0.0 3.780n 0.0 5.250n 0.0 5.280n 0.0 6.750n 0.0 6.780n 0.0 8.250n 0.0 8.280n 1.8 9.750n 1.8 9.780n 0.0 11.250n 0.0 11.280n 0.0 12.750n 0.0 12.780n 0.0 14.250n 0.0 14.280n 0.0
+Vic0_pre ic0_pre gnd pwl 0 0 0.750n 0 0.780n 0.0 2.250n 0.0 2.280n 0.0 3.750n 0.0 3.780n 0.0 5.250n 0.0 5.280n 0.0 6.750n 0.0 6.780n 0.0 8.250n 0.0 8.280n 1.8 9.750n 1.8 9.780n 0.0 11.250n 0.0 11.280n 0.0 12.750n 0.0 12.780n 1.8 14.250n 1.8 14.280n 0.0
+XFa0_pre a0_pre ia0_pre clk vdd_pre gnd flip_flop
+XFa1_pre a1_pre ia1_pre clk vdd_pre gnd flip_flop
+XFa2_pre a2_pre ia2_pre clk vdd_pre gnd flip_flop
+XFa3_pre a3_pre ia3_pre clk vdd_pre gnd flip_flop
+XFb0_pre b0_pre ib0_pre clk vdd_pre gnd flip_flop
+XFb1_pre b1_pre ib1_pre clk vdd_pre gnd flip_flop
+XFb2_pre b2_pre ib2_pre clk vdd_pre gnd flip_flop
+XFb3_pre b3_pre ib3_pre clk vdd_pre gnd flip_flop
+XFc0_pre c0_pre ic0_pre clk vdd_pre gnd flip_flop
+XFs0_pre s0_pre t17_pre clk vdd_pre gnd flip_flop
+XFs1_pre s1_pre t18_pre clk vdd_pre gnd flip_flop
+XFs2_pre s2_pre t19_pre clk vdd_pre gnd flip_flop
+XFs3_pre s3_pre t20_pre clk vdd_pre gnd flip_flop
+XFco_pre cout_pre t16_pre clk vdd_pre gnd flip_flop
+XG0_pre g0_pre a0_pre b0_pre vdd_pre gnd and_2
+XP0_pre p0_pre a0_pre b0_pre vdd_pre gnd xor_2
+XG1_pre g1_pre a1_pre b1_pre vdd_pre gnd and_2
+XP1_pre p1_pre a1_pre b1_pre vdd_pre gnd xor_2
+XG2_pre g2_pre a2_pre b2_pre vdd_pre gnd and_2
+XP2_pre p2_pre a2_pre b2_pre vdd_pre gnd xor_2
+XG3_pre g3_pre a3_pre b3_pre vdd_pre gnd and_2
+XP3_pre p3_pre a3_pre b3_pre vdd_pre gnd xor_2
+XA1_pre t1_pre p0_pre p1_pre vdd_pre gnd and_2
+XA2_pre t2_pre g0_pre p1_pre vdd_pre gnd and_2
+XA4_pre t4_pre p0_pre p1_pre p2_pre vdd_pre gnd and_3
+XA5_pre t5_pre g0_pre p1_pre p2_pre vdd_pre gnd and_3
+XA6_pre t6_pre g1_pre p2_pre vdd_pre gnd and_2
+XA8_pre t8_pre p0_pre p1_pre p2_pre p3_pre vdd_pre gnd and_4
+XA9_pre t9_pre g0_pre p1_pre p2_pre p3_pre vdd_pre gnd and_4
+XA10_pre t10_pre g1_pre p2_pre p3_pre vdd_pre gnd and_3
+XA11_pre t11_pre g2_pre p3_pre vdd_pre gnd and_2
+XO2_pre t3_pre t2_pre g1_pre vdd_pre gnd or_2
+XO7_pre t7_pre t5_pre t6_pre g2_pre vdd_pre gnd or_3
+XO12_pre t12_pre t9_pre t10_pre t11_pre g3_pre vdd_pre gnd or_4
+XC1_pre t13_pre g0_pre p0_pre c0_pre vdd_pre gnd AO21
+XC2_pre t14_pre t3_pre t1_pre c0_pre vdd_pre gnd AO21
+XC3_pre t15_pre t7_pre t4_pre c0_pre vdd_pre gnd AO21
+XC4_pre t16_pre t12_pre t8_pre c0_pre vdd_pre gnd AO21
+XS0_pre t17_pre p0_pre c0_pre vdd_pre gnd xor_2
+XS1_pre t18_pre t13_pre p1_pre vdd_pre gnd xor_2
+XS2_pre t19_pre t14_pre p2_pre vdd_pre gnd xor_2
+XS3_pre t20_pre t15_pre p3_pre vdd_pre gnd xor_2
+XL0_pre l16_pre t16_pre vdd_pre gnd min_inv
+XL1_pre l17_pre t17_pre vdd_pre gnd min_inv
+XL2_pre l18_pre t18_pre vdd_pre gnd min_inv
+XL3_pre l19_pre t19_pre vdd_pre gnd min_inv
+XL4_pre l20_pre t20_pre vdd_pre gnd min_inv
+XFa0_post a0_post ia0_pre clk vdd_post gnd flip_flop_post
+XFa1_post a1_post ia1_pre clk vdd_post gnd flip_flop_post
+XFa2_post a2_post ia2_pre clk vdd_post gnd flip_flop_post
+XFa3_post a3_post ia3_pre clk vdd_post gnd flip_flop_post
+XFb0_post b0_post ib0_pre clk vdd_post gnd flip_flop_post
+XFb1_post b1_post ib1_pre clk vdd_post gnd flip_flop_post
+XFb2_post b2_post ib2_pre clk vdd_post gnd flip_flop_post
+XFb3_post b3_post ib3_pre clk vdd_post gnd flip_flop_post
+XFc0_post c0_post ic0_pre clk vdd_post gnd flip_flop_post
+XFs0_post s0_post t17_post clk vdd_post gnd flip_flop_post
+XFs1_post s1_post t18_post clk vdd_post gnd flip_flop_post
+XFs2_post s2_post t19_post clk vdd_post gnd flip_flop_post
+XFs3_post s3_post t20_post clk vdd_post gnd flip_flop_post
+XFco_post cout_post t16_post clk vdd_post gnd flip_flop_post
+XG0_post g0_post a0_post b0_post vdd_post gnd and_2_post
+XP0_post p0_post a0_post b0_post vdd_post gnd xor_2_post
+XG1_post g1_post a1_post b1_post vdd_post gnd and_2_post
+XP1_post p1_post a1_post b1_post vdd_post gnd xor_2_post
+XG2_post g2_post a2_post b2_post vdd_post gnd and_2_post
+XP2_post p2_post a2_post b2_post vdd_post gnd xor_2_post
+XG3_post g3_post a3_post b3_post vdd_post gnd and_2_post
+XP3_post p3_post a3_post b3_post vdd_post gnd xor_2_post
+XA1_post t1_post p0_post p1_post vdd_post gnd and_2_post
+XA2_post t2_post g0_post p1_post vdd_post gnd and_2_post
+XA4_post t4_post p0_post p1_post p2_post vdd_post gnd and_3_post
+XA5_post t5_post g0_post p1_post p2_post vdd_post gnd and_3_post
+XA6_post t6_post g1_post p2_post vdd_post gnd and_2_post
+XA8_post t8_post p0_post p1_post p2_post p3_post vdd_post gnd and_4_post
+XA9_post t9_post g0_post p1_post p2_post p3_post vdd_post gnd and_4_post
+XA10_post t10_post g1_post p2_post p3_post vdd_post gnd and_3_post
+XA11_post t11_post g2_post p3_post vdd_post gnd and_2_post
+XO2_post t3_post t2_post g1_post vdd_post gnd or_2_post
+XO7_post t7_post t5_post t6_post g2_post vdd_post gnd or_3_post
+XO12_post t12_post t9_post t10_post t11_post g3_post vdd_post gnd or_4_post
+XC1_post t13_post g0_post p0_post c0_post vdd_post gnd AO21_post
+XC2_post t14_post t3_post t1_post c0_post vdd_post gnd AO21_post
+XC3_post t15_post t7_post t4_post c0_post vdd_post gnd AO21_post
+XC4_post t16_post t12_post t8_post c0_post vdd_post gnd AO21_post
+XS0_post t17_post p0_post c0_post vdd_post gnd xor_2_post
+XS1_post t18_post t13_post p1_post vdd_post gnd xor_2_post
+XS2_post t19_post t14_post p2_post vdd_post gnd xor_2_post
+XS3_post t20_post t15_post p3_post vdd_post gnd xor_2_post
+XL0_post l16_post t16_post vdd_post gnd min_inv
+XL1_post l17_post t17_post vdd_post gnd min_inv
+XL2_post l18_post t18_post vdd_post gnd min_inv
+XL3_post l19_post t19_post vdd_post gnd min_inv
+XL4_post l20_post t20_post vdd_post gnd min_inv
+.tran 0.005n 16.50n
+.control
+run
+meas tran ipre AVG i(Vdd_pre) from=3.00n to=16.50n
+meas tran ipost AVG i(Vdd_post) from=3.00n to=16.50n
+let ppre = -ipre*1.8*1e6
+let ppost = -ipost*1.8*1e6
+let pdppre = ppre*296e-12*1e9
+let pdppost = ppost*306e-12*1e9
+let pinc = (ppost-ppre)/ppre*100
+echo
+echo ===== POWER and PDP at 1.5 ns clock (667 MHz) =====
+echo "pre-layout   power = $&ppre uW    PDP = $&pdppre fJ   (delay 296 ps)"
+echo "post-layout  power = $&ppost uW    PDP = $&pdppost fJ   (delay 306 ps)"
+echo "power increase % = $&pinc"
+.endc
+.end

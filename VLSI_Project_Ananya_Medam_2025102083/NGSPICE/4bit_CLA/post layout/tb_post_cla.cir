@@ -1,0 +1,86 @@
+full 4-bit CLA post-layout
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.include post_cells.sub
+XFa0 a0 ia0 clk vdd gnd flip_flop_post
+XFa1 a1 ia1 clk vdd gnd flip_flop_post
+XFa2 a2 ia2 clk vdd gnd flip_flop_post
+XFa3 a3 ia3 clk vdd gnd flip_flop_post
+XFb0 b0 ib0 clk vdd gnd flip_flop_post
+XFb1 b1 ib1 clk vdd gnd flip_flop_post
+XFb2 b2 ib2 clk vdd gnd flip_flop_post
+XFb3 b3 ib3 clk vdd gnd flip_flop_post
+XFc0 c0 ic0 clk vdd gnd flip_flop_post
+XFs0 s0 t17 clk vdd gnd flip_flop_post
+XFs1 s1 t18 clk vdd gnd flip_flop_post
+XFs2 s2 t19 clk vdd gnd flip_flop_post
+XFs3 s3 t20 clk vdd gnd flip_flop_post
+XFco cout t16 clk vdd gnd flip_flop_post
+XG0 g0 a0 b0 vdd gnd and_2_post
+XP0 p0 a0 b0 vdd gnd xor_2_post
+XG1 g1 a1 b1 vdd gnd and_2_post
+XP1 p1 a1 b1 vdd gnd xor_2_post
+XG2 g2 a2 b2 vdd gnd and_2_post
+XP2 p2 a2 b2 vdd gnd xor_2_post
+XG3 g3 a3 b3 vdd gnd and_2_post
+XP3 p3 a3 b3 vdd gnd xor_2_post
+XA1 t1 p0 p1 vdd gnd and_2_post
+XA2 t2 g0 p1 vdd gnd and_2_post
+XA4 t4 p0 p1 p2 vdd gnd and_3_post
+XA5 t5 g0 p1 p2 vdd gnd and_3_post
+XA6 t6 g1 p2 vdd gnd and_2_post
+XA8 t8 p0 p1 p2 p3 vdd gnd and_4_post
+XA9 t9 g0 p1 p2 p3 vdd gnd and_4_post
+XA10 t10 g1 p2 p3 vdd gnd and_3_post
+XA11 t11 g2 p3 vdd gnd and_2_post
+XO2 t3 t2 g1 vdd gnd or_2_post
+XO7 t7 t5 t6 g2 vdd gnd or_3_post
+XO12 t12 t9 t10 t11 g3 vdd gnd or_4_post
+XC1 t13 g0 p0 c0 vdd gnd AO21_post
+XC2 t14 t3 t1 c0 vdd gnd AO21_post
+XC3 t15 t7 t4 c0 vdd gnd AO21_post
+XC4 t16 t12 t8 c0 vdd gnd AO21_post
+XS0 t17 p0 c0 vdd gnd xor_2_post
+XS1 t18 t13 p1 vdd gnd xor_2_post
+XS2 t19 t14 p2 vdd gnd xor_2_post
+XS3 t20 t15 p3 vdd gnd xor_2_post
+XL0 l16 t16 vdd gnd min_inv
+XL1 l17 t17 vdd gnd min_inv
+XL2 l18 t18 vdd gnd min_inv
+XL3 l19 t19 vdd gnd min_inv
+XL4 l20 t20 vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 0 50p 50p 2.45n 5n
+Via0 ia0 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 1.8 17.500n 1.8 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 0.0
+Via1 ia1 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 0.0
+Via2 ia2 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 1.8 17.500n 1.8 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 0.0
+Via3 ia3 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 1.8 42.500n 1.8 42.550n 1.8 47.500n 1.8 47.550n 0.0
+Vib0 ib0 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 1.8 17.500n 1.8 17.550n 1.8 22.500n 1.8 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0
+Vib1 ib1 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 1.8 12.500n 1.8 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0
+Vib2 ib2 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 1.8 22.500n 1.8 22.550n 1.8 27.500n 1.8 27.550n 1.8 32.500n 1.8 32.550n 1.8 37.500n 1.8 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0
+Vib3 ib3 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 0.0 47.500n 0.0 47.550n 0.0
+Vic0 ic0 gnd pwl 0 0 2.500n 0 2.550n 0.0 7.500n 0.0 7.550n 0.0 12.500n 0.0 12.550n 0.0 17.500n 0.0 17.550n 0.0 22.500n 0.0 22.550n 0.0 27.500n 0.0 27.550n 1.8 32.500n 1.8 32.550n 0.0 37.500n 0.0 37.550n 0.0 42.500n 0.0 42.550n 1.8 47.500n 1.8 47.550n 0.0
+.tran 0.01n 55n
+.meas tran d_s0 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t17) VAL=0.9 TD=45n CROSS=1
+.meas tran d_s1 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t18) VAL=0.9 TD=45n CROSS=1
+.meas tran d_s2 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t19) VAL=0.9 TD=45n CROSS=1
+.meas tran d_s3 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t20) VAL=0.9 TD=45n CROSS=1
+.meas tran d_c4 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t16) VAL=0.9 TD=45n CROSS=1
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set color7=black
+run
+set curplottitle=Ananya_Medam_2025102083_part1_q9_post_inputs_a
+plot v(clk) v(ia0)+2 v(ia1)+4 v(ia2)+6 v(ia3)+8
+set curplottitle=Ananya_Medam_2025102083_part1_q9_post_inputs_b_cin
+plot v(clk) v(ib0)+2 v(ib1)+4 v(ib2)+6 v(ib3)+8 v(ic0)+10
+set curplottitle=Ananya_Medam_2025102083_part1_q9_post_outputs_sum_cout
+plot v(clk) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(cout)+10
+.endc
+.end

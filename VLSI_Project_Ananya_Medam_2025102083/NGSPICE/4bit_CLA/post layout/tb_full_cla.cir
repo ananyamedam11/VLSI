@@ -1,0 +1,45 @@
+full CLA layout post-layout
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.include post_full.sub
+Xcla i00 i01 i02 i03 i10 i11 i12 i13 c0 clk s0 s1 s2 s3 cout t16 t17 t18 t19 t20 vdd gnd cla_full_post
+XL0 l16 t16 vdd gnd min_inv
+XL1 l17 t17 vdd gnd min_inv
+XL2 l18 t18 vdd gnd min_inv
+XL3 l19 t19 vdd gnd min_inv
+XL4 l20 t20 vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 0 30p 30p 2.470n 5.0n
+Va0 i00 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 0.0 22.500n 0.0 22.530n 1.8 27.500n 1.8 27.530n 1.8 32.500n 1.8 32.530n 1.8 37.500n 1.8 37.530n 1.8 42.500n 1.8 42.530n 1.8 47.500n 1.8 47.530n 0.0
+Va1 i01 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8 27.500n 1.8 27.530n 1.8 32.500n 1.8 32.530n 1.8 37.500n 1.8 37.530n 1.8 42.500n 1.8 42.530n 1.8 47.500n 1.8 47.530n 0.0
+Va2 i02 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 0.0 22.500n 0.0 22.530n 1.8 27.500n 1.8 27.530n 1.8 32.500n 1.8 32.530n 0.0 37.500n 0.0 37.530n 1.8 42.500n 1.8 42.530n 1.8 47.500n 1.8 47.530n 0.0
+Va3 i03 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 0.0 27.500n 0.0 27.530n 1.8 32.500n 1.8 32.530n 0.0 37.500n 0.0 37.530n 1.8 42.500n 1.8 42.530n 1.8 47.500n 1.8 47.530n 0.0
+Vb0 i10 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 0.0 27.500n 0.0 27.530n 1.8 32.500n 1.8 32.530n 0.0 37.500n 0.0 37.530n 0.0 42.500n 0.0 42.530n 0.0 47.500n 0.0 47.530n 0.0
+Vb1 i11 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 1.8 27.500n 1.8 27.530n 1.8 32.500n 1.8 32.530n 0.0 37.500n 0.0 37.530n 0.0 42.500n 0.0 42.530n 0.0 47.500n 0.0 47.530n 0.0
+Vb2 i12 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 1.8 22.500n 1.8 22.530n 1.8 27.500n 1.8 27.530n 1.8 32.500n 1.8 32.530n 1.8 37.500n 1.8 37.530n 0.0 42.500n 0.0 42.530n 0.0 47.500n 0.0 47.530n 0.0
+Vb3 i13 gnd pwl 0 0 2.500n 0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0 27.500n 0.0 27.530n 1.8 32.500n 1.8 32.530n 0.0 37.500n 0.0 37.530n 0.0 42.500n 0.0 42.530n 0.0 47.500n 0.0 47.530n 0.0
+Vc0 c0 gnd pwl 0 0 5.200n 0 5.230n 0.0 10.200n 0.0 10.230n 0.0 15.200n 0.0 15.230n 0.0 20.200n 0.0 20.230n 0.0 25.200n 0.0 25.230n 0.0 30.200n 0.0 30.230n 1.8 35.200n 1.8 35.230n 0.0 40.200n 0.0 40.230n 0.0 45.200n 0.0 45.230n 1.8 50.200n 1.8 50.230n 0.0
+.tran 0.005n 55.00n
+.meas tran d_s0 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t17) VAL=0.9 TD=45n CROSS=1
+.meas tran d_s1 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t18) VAL=0.9 TD=45n CROSS=1
+.meas tran d_s2 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t19) VAL=0.9 TD=45n CROSS=1
+.meas tran d_s3 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t20) VAL=0.9 TD=45n CROSS=1
+.meas tran d_c4 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t16) VAL=0.9 TD=45n CROSS=1
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set color7=black
+run
+set curplottitle=Ananya_Medam_2025102083_part1_q9_fullpost_inputs_a
+plot v(clk) v(i00)+2 v(i01)+4 v(i02)+6 v(i03)+8
+set curplottitle=Ananya_Medam_2025102083_part1_q9_fullpost_inputs_b_cin
+plot v(clk) v(i10)+2 v(i11)+4 v(i12)+6 v(i13)+8 v(c0)+10
+set curplottitle=Ananya_Medam_2025102083_part1_q9_fullpost_outputs_sum_cout
+plot v(clk) v(s0)+2 v(s1)+4 v(s2)+6 v(s3)+8 v(cout)+10
+.endc
+.end

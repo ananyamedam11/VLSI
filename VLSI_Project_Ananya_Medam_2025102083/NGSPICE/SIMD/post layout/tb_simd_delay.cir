@@ -1,0 +1,71 @@
+8-bit SIMD, post-layout worst-case delay in mode 0 and mode 1
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+.include gates.sub
+.include simd8_post.sub
+Vdd vdd gnd 'SUPPLY'
+Xadd a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 simd clk s0 s1 s2 s3 s4 s5 s6 s7 cout_lo cout t0 t1 t2 t3 t4 t5 t6 t7 c4 c8 cin_hi vdd gnd simd8_post
+XL0 l0 t0 vdd gnd min_inv
+XL1 l1 t1 vdd gnd min_inv
+XL2 l2 t2 vdd gnd min_inv
+XL3 l3 t3 vdd gnd min_inv
+XL4 l4 t4 vdd gnd min_inv
+XL5 l5 t5 vdd gnd min_inv
+XL6 l6 t6 vdd gnd min_inv
+XL7 l7 t7 vdd gnd min_inv
+XLc4 lc4 c4 vdd gnd min_inv
+XLc8 lc8 c8 vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 0 30p 30p 2.470n 5.0n
+Va0 a0 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va1 a1 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va2 a2 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va3 a3 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va4 a4 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va5 a5 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va6 a6 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Va7 a7 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 1.8 12.500n 1.8 12.530n 1.8 17.500n 1.8 17.530n 1.8 22.500n 1.8 22.530n 1.8
+Vb0 b0 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb1 b1 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb2 b2 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb3 b3 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb4 b4 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb5 b5 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb6 b6 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vb7 b7 gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 0.0 22.500n 0.0 22.530n 0.0
+Vc0 c0 gnd pwl 0 0 5.200n 0.0 5.230n 0.0 10.200n 0.0 10.230n 0.0 15.200n 0.0 15.230n 1.8 20.200n 1.8 20.230n 0.0 25.200n 0.0 25.230n 1.8
+Vsimd simd gnd pwl 0 0 2.500n 0.0 2.530n 0.0 7.500n 0.0 7.530n 0.0 12.500n 0.0 12.530n 0.0 17.500n 0.0 17.530n 1.8 22.500n 1.8 22.530n 1.8
+.tran 0.005n 35.00n
+.control
+set hcopypscolor = 1
+set color0=white
+set color1=black
+set color7=black
+run
+meas tran m0_s0 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t0) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s1 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t1) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s2 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t2) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s3 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t3) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s4 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t4) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s5 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t5) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s6 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t6) VAL=0.9 TD=14n CROSS=1
+meas tran m0_s7 TRIG v(c0) VAL=0.9 RISE=1 TARG v(t7) VAL=0.9 TD=14n CROSS=1
+meas tran m0_c4 TRIG v(c0) VAL=0.9 RISE=1 TARG v(c4) VAL=0.9 TD=14n CROSS=1
+meas tran m0_c8 TRIG v(c0) VAL=0.9 RISE=1 TARG v(c8) VAL=0.9 TD=14n CROSS=1
+meas tran m1_s0 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t0) VAL=0.9 TD=24n CROSS=1
+meas tran m1_s1 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t1) VAL=0.9 TD=24n CROSS=1
+meas tran m1_s2 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t2) VAL=0.9 TD=24n CROSS=1
+meas tran m1_s3 TRIG v(c0) VAL=0.9 RISE=2 TARG v(t3) VAL=0.9 TD=24n CROSS=1
+meas tran m1_c4 TRIG v(c0) VAL=0.9 RISE=2 TARG v(c4) VAL=0.9 TD=24n CROSS=1
+let m0ps = m0_s7*1e12
+let m1ps = m1_s3*1e12
+echo
+echo ===== WORST-CASE DELAY (A=FF, B=00, c0 0->1) =====
+echo "SIMD mode 0 : c0 -> S7 = $&m0ps ps"
+echo "SIMD mode 1 : c0 -> S3 = $&m1ps ps   (S4-S7 do not change: carry is blocked)"
+set curplottitle=Ananya_Medam_2025102083_part2_q3_post_worst_case_mode0_mode1
+plot v(c0) v(simd)+2 v(cin_hi)+4 v(t3)+6 v(t7)+8 xlimit 8n 30n
+.endc
+.end

@@ -1,0 +1,125 @@
+pre vs post-layout delay table
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include gates.sub
+.include post_cells.sub
+Va a gnd pulse 0 1.8 1n 50p 50p 4.95n 10n
+Xpre_and2 ypre_and2 a vdd vdd gnd and_2
+Xlpre_and2 lpre_and2 ypre_and2 vdd gnd min_inv
+Xpost_and2 ypost_and2 a vdd vdd gnd and_2_post
+Xlpost_and2 lpost_and2 ypost_and2 vdd gnd min_inv
+Xpre_and3 ypre_and3 a vdd vdd vdd gnd and_3
+Xlpre_and3 lpre_and3 ypre_and3 vdd gnd min_inv
+Xpost_and3 ypost_and3 a vdd vdd vdd gnd and_3_post
+Xlpost_and3 lpost_and3 ypost_and3 vdd gnd min_inv
+Xpre_and4 ypre_and4 a vdd vdd vdd vdd gnd and_4
+Xlpre_and4 lpre_and4 ypre_and4 vdd gnd min_inv
+Xpost_and4 ypost_and4 a vdd vdd vdd vdd gnd and_4_post
+Xlpost_and4 lpost_and4 ypost_and4 vdd gnd min_inv
+Xpre_or2 ypre_or2 a gnd vdd gnd or_2
+Xlpre_or2 lpre_or2 ypre_or2 vdd gnd min_inv
+Xpost_or2 ypost_or2 a gnd vdd gnd or_2_post
+Xlpost_or2 lpost_or2 ypost_or2 vdd gnd min_inv
+Xpre_or3 ypre_or3 a gnd gnd vdd gnd or_3
+Xlpre_or3 lpre_or3 ypre_or3 vdd gnd min_inv
+Xpost_or3 ypost_or3 a gnd gnd vdd gnd or_3_post
+Xlpost_or3 lpost_or3 ypost_or3 vdd gnd min_inv
+Xpre_or4 ypre_or4 a gnd gnd gnd vdd gnd or_4
+Xlpre_or4 lpre_or4 ypre_or4 vdd gnd min_inv
+Xpost_or4 ypost_or4 a gnd gnd gnd vdd gnd or_4_post
+Xlpost_or4 lpost_or4 ypost_or4 vdd gnd min_inv
+Xpre_xor2 ypre_xor2 a gnd vdd gnd xor_2
+Xlpre_xor2 lpre_xor2 ypre_xor2 vdd gnd min_inv
+Xpost_xor2 ypost_xor2 a gnd vdd gnd xor_2_post
+Xlpost_xor2 lpost_xor2 ypost_xor2 vdd gnd min_inv
+Xpre_ao21 ypre_ao21 gnd a vdd vdd gnd AO21
+Xlpre_ao21 lpre_ao21 ypre_ao21 vdd gnd min_inv
+Xpost_ao21 ypost_ao21 gnd a vdd vdd gnd AO21_post
+Xlpost_ao21 lpost_ao21 ypost_ao21 vdd gnd min_inv
+Vclk clk gnd pulse 0 1.8 2n 50p 50p 1.95n 4n
+Vdd2 dd gnd pwl 0 0 3n 0 3.05n 1.8 20n 1.8
+Xffpre qpre dd clk vdd gnd flip_flop
+Xlffpre lqpre qpre vdd gnd min_inv
+Xffpost qpost dd clk vdd gnd flip_flop_post
+Xlffpost lqpost qpost vdd gnd min_inv
+.tran 0.005n 20n
+.control
+run
+meas tran and2_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_and2) VAL=0.9 RISE=2
+meas tran and2_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_and2) VAL=0.9 FALL=1
+let and2_pre = (and2_pre_lh + and2_pre_hl)*0.5e12
+meas tran and2_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_and2) VAL=0.9 RISE=2
+meas tran and2_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_and2) VAL=0.9 FALL=1
+let and2_post = (and2_post_lh + and2_post_hl)*0.5e12
+let and2_inc = (and2_post - and2_pre)/and2_pre*100
+meas tran and3_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_and3) VAL=0.9 RISE=2
+meas tran and3_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_and3) VAL=0.9 FALL=1
+let and3_pre = (and3_pre_lh + and3_pre_hl)*0.5e12
+meas tran and3_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_and3) VAL=0.9 RISE=2
+meas tran and3_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_and3) VAL=0.9 FALL=1
+let and3_post = (and3_post_lh + and3_post_hl)*0.5e12
+let and3_inc = (and3_post - and3_pre)/and3_pre*100
+meas tran and4_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_and4) VAL=0.9 RISE=2
+meas tran and4_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_and4) VAL=0.9 FALL=1
+let and4_pre = (and4_pre_lh + and4_pre_hl)*0.5e12
+meas tran and4_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_and4) VAL=0.9 RISE=2
+meas tran and4_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_and4) VAL=0.9 FALL=1
+let and4_post = (and4_post_lh + and4_post_hl)*0.5e12
+let and4_inc = (and4_post - and4_pre)/and4_pre*100
+meas tran or2_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_or2) VAL=0.9 RISE=2
+meas tran or2_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_or2) VAL=0.9 FALL=1
+let or2_pre = (or2_pre_lh + or2_pre_hl)*0.5e12
+meas tran or2_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_or2) VAL=0.9 RISE=2
+meas tran or2_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_or2) VAL=0.9 FALL=1
+let or2_post = (or2_post_lh + or2_post_hl)*0.5e12
+let or2_inc = (or2_post - or2_pre)/or2_pre*100
+meas tran or3_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_or3) VAL=0.9 RISE=2
+meas tran or3_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_or3) VAL=0.9 FALL=1
+let or3_pre = (or3_pre_lh + or3_pre_hl)*0.5e12
+meas tran or3_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_or3) VAL=0.9 RISE=2
+meas tran or3_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_or3) VAL=0.9 FALL=1
+let or3_post = (or3_post_lh + or3_post_hl)*0.5e12
+let or3_inc = (or3_post - or3_pre)/or3_pre*100
+meas tran or4_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_or4) VAL=0.9 RISE=2
+meas tran or4_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_or4) VAL=0.9 FALL=1
+let or4_pre = (or4_pre_lh + or4_pre_hl)*0.5e12
+meas tran or4_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_or4) VAL=0.9 RISE=2
+meas tran or4_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_or4) VAL=0.9 FALL=1
+let or4_post = (or4_post_lh + or4_post_hl)*0.5e12
+let or4_inc = (or4_post - or4_pre)/or4_pre*100
+meas tran xor2_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_xor2) VAL=0.9 RISE=2
+meas tran xor2_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_xor2) VAL=0.9 FALL=1
+let xor2_pre = (xor2_pre_lh + xor2_pre_hl)*0.5e12
+meas tran xor2_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_xor2) VAL=0.9 RISE=2
+meas tran xor2_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_xor2) VAL=0.9 FALL=1
+let xor2_post = (xor2_post_lh + xor2_post_hl)*0.5e12
+let xor2_inc = (xor2_post - xor2_pre)/xor2_pre*100
+meas tran ao21_pre_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypre_ao21) VAL=0.9 RISE=2
+meas tran ao21_pre_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypre_ao21) VAL=0.9 FALL=1
+let ao21_pre = (ao21_pre_lh + ao21_pre_hl)*0.5e12
+meas tran ao21_post_lh TRIG v(a) VAL=0.9 RISE=2 TARG v(ypost_ao21) VAL=0.9 RISE=2
+meas tran ao21_post_hl TRIG v(a) VAL=0.9 FALL=1 TARG v(ypost_ao21) VAL=0.9 FALL=1
+let ao21_post = (ao21_post_lh + ao21_post_hl)*0.5e12
+let ao21_inc = (ao21_post - ao21_pre)/ao21_pre*100
+meas tran ff_pre TRIG v(clk) VAL=0.9 RISE=2 TARG v(qpre) VAL=0.9 RISE=1
+meas tran ff_post TRIG v(clk) VAL=0.9 RISE=2 TARG v(qpost) VAL=0.9 RISE=1
+let ffpre = ff_pre*1e12
+let ffpost = ff_post*1e12
+let ff_inc = (ffpost - ffpre)/ffpre*100
+echo
+echo ===== PRE vs POST-LAYOUT DELAY (ps) =====
+echo "and2   pre tpd = $&and2_pre   post tpd = $&and2_post   increase % = $&and2_inc"
+echo "and3   pre tpd = $&and3_pre   post tpd = $&and3_post   increase % = $&and3_inc"
+echo "and4   pre tpd = $&and4_pre   post tpd = $&and4_post   increase % = $&and4_inc"
+echo "or2    pre tpd = $&or2_pre   post tpd = $&or2_post   increase % = $&or2_inc"
+echo "or3    pre tpd = $&or3_pre   post tpd = $&or3_post   increase % = $&or3_inc"
+echo "or4    pre tpd = $&or4_pre   post tpd = $&or4_post   increase % = $&or4_inc"
+echo "xor2   pre tpd = $&xor2_pre   post tpd = $&xor2_post   increase % = $&xor2_inc"
+echo "ao21   pre tpd = $&ao21_pre   post tpd = $&ao21_post   increase % = $&ao21_inc"
+echo "dff    pre clk-to-Q = $&ffpre   post clk-to-Q = $&ffpost   increase % = $&ff_inc"
+.endc
+.end

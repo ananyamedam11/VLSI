@@ -1,0 +1,92 @@
+8-bit power: baseline vs SIMD mode 0 vs SIMD mode 1 (post-layout, same inputs, clock = fmax = 2.0 ns)
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param fac={10}
+.global gnd
+.include gates.sub
+.include base8_post.sub
+.include simd8_post.sub
+Vdd_base vddb gnd 'SUPPLY'
+Vdd_m0 vdd0 gnd 'SUPPLY'
+Vdd_m1 vdd1 gnd 'SUPPLY'
+Vsel0 sel0 gnd 0
+Vsel1 sel1 gnd 'SUPPLY'
+XB a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 clk Bs0 Bs1 Bs2 Bs3 Bs4 Bs5 Bs6 Bs7 Bcol Bco Bt0 Bt1 Bt2 Bt3 Bt4 Bt5 Bt6 Bt7 Bc4 Bc8 vddb gnd base8_post
+XLB0 Bl0 Bt0 vddb gnd min_inv
+XLB1 Bl1 Bt1 vddb gnd min_inv
+XLB2 Bl2 Bt2 vddb gnd min_inv
+XLB3 Bl3 Bt3 vddb gnd min_inv
+XLB4 Bl4 Bt4 vddb gnd min_inv
+XLB5 Bl5 Bt5 vddb gnd min_inv
+XLB6 Bl6 Bt6 vddb gnd min_inv
+XLB7 Bl7 Bt7 vddb gnd min_inv
+XLBc4 Blc4 Bc4 vddb gnd min_inv
+XLBc8 Blc8 Bc8 vddb gnd min_inv
+XP a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 sel0 clk Ps0 Ps1 Ps2 Ps3 Ps4 Ps5 Ps6 Ps7 Pcol Pco Pt0 Pt1 Pt2 Pt3 Pt4 Pt5 Pt6 Pt7 Pc4 Pc8 Pcin vdd0 gnd simd8_post
+XLP0 Pl0 Pt0 vdd0 gnd min_inv
+XLP1 Pl1 Pt1 vdd0 gnd min_inv
+XLP2 Pl2 Pt2 vdd0 gnd min_inv
+XLP3 Pl3 Pt3 vdd0 gnd min_inv
+XLP4 Pl4 Pt4 vdd0 gnd min_inv
+XLP5 Pl5 Pt5 vdd0 gnd min_inv
+XLP6 Pl6 Pt6 vdd0 gnd min_inv
+XLP7 Pl7 Pt7 vdd0 gnd min_inv
+XLPc4 Plc4 Pc4 vdd0 gnd min_inv
+XLPc8 Plc8 Pc8 vdd0 gnd min_inv
+XQ a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 c0 sel1 clk Qs0 Qs1 Qs2 Qs3 Qs4 Qs5 Qs6 Qs7 Qcol Qco Qt0 Qt1 Qt2 Qt3 Qt4 Qt5 Qt6 Qt7 Qc4 Qc8 Qcin vdd1 gnd simd8_post
+XLQ0 Ql0 Qt0 vdd1 gnd min_inv
+XLQ1 Ql1 Qt1 vdd1 gnd min_inv
+XLQ2 Ql2 Qt2 vdd1 gnd min_inv
+XLQ3 Ql3 Qt3 vdd1 gnd min_inv
+XLQ4 Ql4 Qt4 vdd1 gnd min_inv
+XLQ5 Ql5 Qt5 vdd1 gnd min_inv
+XLQ6 Ql6 Qt6 vdd1 gnd min_inv
+XLQ7 Ql7 Qt7 vdd1 gnd min_inv
+XLQc4 Qlc4 Qc4 vdd1 gnd min_inv
+XLQc8 Qlc8 Qc8 vdd1 gnd min_inv
+Vclk clk gnd pulse 0 1.8 0 30p 30p 0.970n 2.0n
+Va0 a0 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 1.8 5.000n 1.8 5.030n 0.0 7.000n 0.0 7.030n 1.8 9.000n 1.8 9.030n 1.8 11.000n 1.8 11.030n 1.8 13.000n 1.8 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 1.8 19.000n 1.8 19.030n 1.8 21.000n 1.8 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Va1 a1 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 1.8 5.000n 1.8 5.030n 0.0 7.000n 0.0 7.030n 1.8 9.000n 1.8 9.030n 0.0 11.000n 0.0 11.030n 1.8 13.000n 1.8 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 0.0 19.000n 0.0 19.030n 1.8 21.000n 1.8 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Va2 a2 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 1.8 5.000n 1.8 5.030n 1.8 7.000n 1.8 7.030n 1.8 9.000n 1.8 9.030n 1.8 11.000n 1.8 11.030n 1.8 13.000n 1.8 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 1.8 19.000n 1.8 19.030n 0.0 21.000n 0.0 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Va3 a3 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 1.8 5.000n 1.8 5.030n 1.8 7.000n 1.8 7.030n 1.8 9.000n 1.8 9.030n 0.0 11.000n 0.0 11.030n 0.0 13.000n 0.0 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 0.0 19.000n 0.0 19.030n 0.0 21.000n 0.0 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Va4 a4 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 1.8 7.000n 1.8 7.030n 1.8 9.000n 1.8 9.030n 0.0 11.000n 0.0 11.030n 1.8 13.000n 1.8 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 1.8 19.000n 1.8 19.030n 0.0 21.000n 0.0 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Va5 a5 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 1.8 7.000n 1.8 7.030n 1.8 9.000n 1.8 9.030n 1.8 11.000n 1.8 11.030n 0.0 13.000n 0.0 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 0.0 19.000n 0.0 19.030n 0.0 21.000n 0.0 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Va6 a6 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 1.8 9.000n 1.8 9.030n 0.0 11.000n 0.0 11.030n 0.0 13.000n 0.0 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 1.8 19.000n 1.8 19.030n 1.8 21.000n 1.8 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Va7 a7 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 1.8 9.000n 1.8 9.030n 1.8 11.000n 1.8 11.030n 1.8 13.000n 1.8 13.030n 1.8 15.000n 1.8 15.030n 1.8 17.000n 1.8 17.030n 0.0 19.000n 0.0 19.030n 1.8 21.000n 1.8 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb0 b0 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 1.8 5.000n 1.8 5.030n 1.8 7.000n 1.8 7.030n 0.0 9.000n 0.0 9.030n 0.0 11.000n 0.0 11.030n 0.0 13.000n 0.0 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 0.0 19.000n 0.0 19.030n 0.0 21.000n 0.0 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Vb1 b1 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 0.0 9.000n 0.0 9.030n 1.8 11.000n 1.8 11.030n 0.0 13.000n 0.0 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 1.8 19.000n 1.8 19.030n 0.0 21.000n 0.0 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb2 b2 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 1.8 7.000n 1.8 7.030n 0.0 9.000n 0.0 9.030n 0.0 11.000n 0.0 11.030n 0.0 13.000n 0.0 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 0.0 19.000n 0.0 19.030n 1.8 21.000n 1.8 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb3 b3 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 0.0 9.000n 0.0 9.030n 1.8 11.000n 1.8 11.030n 1.8 13.000n 1.8 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 1.8 19.000n 1.8 19.030n 1.8 21.000n 1.8 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb4 b4 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 0.0 9.000n 0.0 9.030n 1.8 11.000n 1.8 11.030n 0.0 13.000n 0.0 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 0.0 19.000n 0.0 19.030n 1.8 21.000n 1.8 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb5 b5 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 1.8 7.000n 1.8 7.030n 0.0 9.000n 0.0 9.030n 0.0 11.000n 0.0 11.030n 1.8 13.000n 1.8 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 1.8 19.000n 1.8 19.030n 1.8 21.000n 1.8 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb6 b6 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 0.0 9.000n 0.0 9.030n 1.8 11.000n 1.8 11.030n 1.8 13.000n 1.8 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 0.0 19.000n 0.0 19.030n 0.0 21.000n 0.0 21.030n 0.0 23.000n 0.0 23.030n 0.0
+Vb7 b7 gnd pwl 0 0 1.000n 0.0 1.030n 0.0 3.000n 0.0 3.030n 0.0 5.000n 0.0 5.030n 0.0 7.000n 0.0 7.030n 0.0 9.000n 0.0 9.030n 0.0 11.000n 0.0 11.030n 0.0 13.000n 0.0 13.030n 0.0 15.000n 0.0 15.030n 0.0 17.000n 0.0 17.030n 1.8 19.000n 1.8 19.030n 0.0 21.000n 0.0 21.030n 1.8 23.000n 1.8 23.030n 0.0
+Vc0 c0 gnd pwl 0 0 2.200n 0.0 2.230n 0.0 4.200n 0.0 4.230n 0.0 6.200n 0.0 6.230n 0.0 8.200n 0.0 8.230n 1.8 10.200n 1.8 10.230n 0.0 12.200n 0.0 12.230n 0.0 14.200n 0.0 14.230n 0.0 16.200n 0.0 16.230n 1.8 18.200n 1.8 18.230n 1.8 20.200n 1.8 20.230n 0.0 22.200n 0.0 22.230n 1.8 24.200n 1.8 24.230n 0.0
+.tran 0.005n 26.00n
+.control
+run
+meas tran ib AVG i(Vdd_base) from=4.0n to=24.0n
+meas tran i0 AVG i(Vdd_m0) from=4.0n to=24.0n
+meas tran i1 AVG i(Vdd_m1) from=4.0n to=24.0n
+let pb = -ib*1.8*1e6
+let p0 = -i0*1.8*1e6
+let p1 = -i1*1.8*1e6
+let pen0 = (p0-pb)/pb*100
+let pen1 = (p1-pb)/pb*100
+echo
+echo ===== 8-BIT POWER over 10 clock cycles at fmax (2.0 ns clock) =====
+echo "P_baseline   = $&pb uW"
+echo "P_SIMD_mode0 = $&p0 uW   (penalty $&pen0 %)"
+echo "P_SIMD_mode1 = $&p1 uW   (vs baseline $&pen1 %)"
+let eb = pb*1e-6*662e-12*662e-12*1e21
+let e0 = p0*1e-6*766e-12*766e-12*1e21
+let e1 = p1*1e-6*292e-12*292e-12*1e21
+let epen = (e0-eb)/eb*100
+echo
+echo ===== EDP = P x tpd^2  (units: 1e-21 J.s = pJ.ns) =====
+echo "EDP_baseline   = $&eb   (tpd 662 ps)"
+echo "EDP_SIMD_mode0 = $&e0   (tpd 766 ps, penalty $&epen %)"
+echo "EDP_SIMD_mode1 = $&e1   (tpd 292 ps)"
+.endc
+.end
